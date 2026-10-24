@@ -13,7 +13,7 @@ This folder contains the final tables and figures prepared for the thesis. They 
 
 - `obr_vyvoj_kumulativni_presnosti_1x2.pdf` shows how cumulative 1X2 prediction accuracy developed during the 2024/25 season.
 - `obr_ligue1_matice_zamen_kalibrace.pdf` shows the confusion matrix and probability calibration for the Ligue 1 model.
-- `obr_vyvoj_sezonnich_metrik.pdf` compares the season-prediction measures at the four simulation points.
+- `obr_vyvoj_sezonnich_metrik.pdf` shows final-position MSE and Kendall rank correlation side by side at the four simulation points. Points RMSE and TRPS remain in the season-evaluation tables rather than in this figure.
 - `obr_ligue1_intervaly_poradi.pdf` shows the predicted position intervals for Ligue 1 during the season.
 
 The Czech file names and labels correspond to the terminology used in the thesis.

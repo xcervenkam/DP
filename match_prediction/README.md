@@ -59,11 +59,15 @@ The Poisson model is also used to simulate the final table of each league in the
 For every league, 20,000 simulations are performed at four information points:
 
 - before the season,
-- after 25% of the matches,
-- after 50% of the matches,
-- after 75% of the matches.
+- after the completed block nearest to 25% of the matches,
+- after the completed block nearest to 50% of the matches,
+- after the completed block nearest to 75% of the matches.
 
-The simulations produce expected points, predicted positions, uncertainty intervals, and probabilities of events such as winning the title, qualifying for European competitions, or being relegated.
+The simulations produce expected points, expected final positions, intervals between the 10th and 90th percentiles of simulated positions, and probabilities of events such as winning the title, qualifying for European competitions, or being relegated.
+
+The main season-performance figure in notebooks 07 and 08 shows final-position MSE and Kendall rank correlation in two panels. MSE measures deviations of expected positions from realised positions, while Kendall correlation measures agreement in the relative ordering of teams. Points RMSE and TRPS remain available in the evaluation tables.
+
+Simulated standings use points, goal difference, and goals scored, followed by alphabetical team names for an exact remaining tie. This is an approximation of league-specific tie-break rules. Evaluation uses official final league positions. The position intervals describe simulated result variability conditional on the fitted model and do not include parameter or model uncertainty.
 
 ## Main findings
 
@@ -71,7 +75,7 @@ The market models achieved higher final accuracy than the corresponding structur
 
 Draws were the most difficult outcome to predict. In several cases, a draw received a meaningful probability but was not selected as the most likely result.
 
-The season predictions generally became more accurate as more matches were completed. Their predicted position intervals also became narrower during the season.
+The season predictions generally became more accurate as more matches were completed. Their predicted position intervals also became narrower during the season. This reflects both the information gained from completed matches and the shorter remaining prediction horizon, and improvement was not uniform between every pair of snapshots.
 
 ## Notebooks
 
