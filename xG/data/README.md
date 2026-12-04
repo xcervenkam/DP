@@ -1,36 +1,16 @@
-# Data
+# xG Data
 
-This folder contains the datasets used in the expected goals analysis.
+The two CSV files contain Understat data from the *Extended Football Stats for European Leagues (xG)* dataset. The analysis uses the Bundesliga, Premier League, La Liga, Ligue 1, and Serie A from 2014/15 to 2019/20.
 
-The data originate from Understat and were obtained from the Extended Football Stats for European Leagues (xG) dataset. The analysis focuses on the Bundesliga, Premier League, La Liga, Ligue 1 and Serie A between the 2014/15 and 2019/20 seasons.
+| File | One row per | Use in the analysis |
+| --- | --- | --- |
+| [understat.csv](understat.csv) | Team and season | Long-term attacking and defensive ratios, the Leicester case study, and team clustering |
+| [understat_per_game.csv](understat_per_game.csv) | Team and match | League averages and changes in scoring over time |
 
-## Files
+The season file includes standings, goals, points, expected metrics, and pressing measures. The match file includes the kick-off time and a home or away flag. Each match has two rows, one for each team. League averages use the team rows. The time series combines the two rows for each match and keeps values on a per-team scale.
 
-### `understat.csv`
+## Season coverage
 
-This dataset contains one observation for each team and season. It includes:
+The league averages use all available matches. The time series uses complete seasons. In 2019/20, the match data cover 27 to 28 games per team in Ligue 1 and 37 to 38 in Serie A. The combined series for all five leagues therefore ends in 2018/19. The La Liga series runs through 2019/20.
 
-- league position and match results;
-- goals scored and conceded;
-- expected goals and expected goals against;
-- actual and expected points;
-- PPDA and OPPDA;
-- entries into dangerous areas of the pitch.
-
-It is mainly used for the long-term comparison of teams, the Leicester City case study and the clustering analyses.
-
-### `understat_per_game.csv`
-
-This dataset contains observations for individual teams and matches. Each match is represented twice, once from the perspective of each participating team.
-
-It is used for:
-
-- the comparison of leagues on a per-match basis;
-- the development of expected and actual goals over time;
-- the calculation of moving averages.
-
-## Data completeness
-
-The Bundesliga contains 18 teams, while the other four leagues contain 20 teams during the observed period.
-
-The 2019/20 season is incomplete for Ligue 1 and slightly incomplete for Serie A. For this reason, only complete league-seasons are included in the time-series analysis.
+See the **Data and sample** section in the [analysis notebook](../xG_analysis.ipynb) for the checks, or open the [season coverage table](../outputs/tabulka_neuplna_sezona_2019_20.csv).

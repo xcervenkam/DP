@@ -1,19 +1,13 @@
-# Source Files
+# xG Source Code
 
-This folder contains the supporting Python functions used in the two notebooks. The functions are separated from the notebooks to avoid repeating the same calculations and plotting code.
+The [analysis notebook](../xG_analysis.ipynb) sets the sample and analysis parameters. These modules handle the calculations and plots used in the notebooks.
 
-## Files
+| Module | What it does |
+| --- | --- |
+| [data_prep.py](data_prep.py) | Loads the CSV files, standardises names, and summarises the input data and missing values. |
+| [metrics.py](metrics.py) | Checks season coverage, pairs the two rows for each match, and calculates league averages, moving averages, and team ratios. |
+| [plotting.py](plotting.py) | Draws time series and plots of expected and observed values. |
+| [clustering.py](clustering.py) | Standardises features, runs DBSCAN and Ward clustering, and plots and summarises the groups. |
+| [config.py](config.py) | Sets league names, expected match counts, and table and plot defaults. |
 
-- `data_prep.py` loads the datasets, adjusts column names and prepares the data for analysis.
-
-- `metrics.py` calculates league summaries, season completeness, moving averages and long-term attacking and defensive ratios.
-
-- `plotting.py` contains functions used to create the figures in a consistent visual style.
-
-- `clustering.py` contains the functions used for DBSCAN and hierarchical clustering.
-
-- `config.py` stores shared league names, colours and basic plotting settings.
-
-- `__init__.py` marks the folder as a Python module.
-
-The main analytical steps and their interpretation remain in the notebooks.
+The [Czech export notebook](../xG_thesis_outputs_cs.ipynb) reads the saved results from the analysis and reuses the plotting functions to create the thesis figures.
